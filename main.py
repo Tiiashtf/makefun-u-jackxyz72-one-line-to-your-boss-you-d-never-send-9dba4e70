@@ -10,8 +10,9 @@ LINE = (
 
 
 def main() -> None:
-    # Gate guard: UTF-8 text, 1 to 200 characters, not only whitespace.
-    assert LINE.strip()
+    # Gate guard: one line of UTF-8 text, 1 to 200 characters with its
+    # trailing newline, and not only whitespace.
+    assert LINE.strip() and "\n" not in LINE
     assert 1 <= len(LINE) + 1 <= 200
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as handle:
